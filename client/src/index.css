@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #d84e55;
+  --red-dark: #d63941;
+  --ink: #1d1d1d;
+  --ink-soft: rgba(29,29,29,0.64);
+  --ink-mid: #6f6f6f;
+  --link: #4040f2;
+  --link-hover: #4040f2;
+  --footer-bg: #f2f2f8;
+  --footer-border: rgba(0,17,102,0.1);
+  --border: #e5e5e5;
+  --border-light: #e0e0e0;
+  --surface: #fff;
+  --bg: #f7f7f7;
+  --radius-pill: 999px;
+  --radius-card: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+}
+
+@layer components {
+  .content-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+
+  /* redBus pill button */
+  .rb-btn {
+    background: var(--red-dark);
+    color: #fcfcfc;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    height: 48px;
+    padding: 0 20px;
+    border: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: -0.18px;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), background-color 0.15s ease;
+    will-change: transform;
+    font-family: Inter, sans-serif;
+  }
+  .rb-btn:hover { background: #c53038; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(214,57,65,.35); }
+  .rb-btn:active { transform: scale(0.97); transition-duration: 0.08s; }
+
+  .rb-btn-sm {
+    background: var(--red-dark);
+    color: #fcfcfc;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    border: none;
+    padding: 8px 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), background-color 0.15s ease;
+    will-change: transform;
+    font-family: Inter, sans-serif;
+  }
+  .rb-btn-sm:hover { background: #c53038; transform: translateY(-1px); }
+  .rb-btn-sm:active { transform: scale(0.97); transition-duration: 0.08s; }
+
+  /* Link button (blue pill on hover) */
+  .link-btn {
+    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: -0.18px;
+    color: var(--link);
+    cursor: pointer;
+    position: relative;
+    width: fit-content;
+    padding: 0 1.25rem;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s ease;
+  }
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 40px;
+    left: 0;
+    border-radius: var(--radius-pill);
+    opacity: 0.06;
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+  .link-btn:hover::before { background: var(--link); }
+
+  /* redBus card */
+  .rb-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    will-change: transform;
+  }
+  .rb-card:hover { transform: translateY(-2px); box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+
+  /* section heading */
+  .section-title {
+    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    line-height: 1.75rem;
+    margin: 0;
+    padding: 0.75rem 0;
+  }
+  .section-content {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: -0.08px;
+    line-height: 1.25rem;
+  }
+
+  /* accordion */
+  .acc-item {
+    border-bottom: 1px solid var(--border);
+    max-width: 1280px;
+    margin: auto;
+  }
+  .acc-header {
+    padding: 0 1rem;
+    height: 56px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.176px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.15s ease;
+  }
+  .acc-header:hover { color: var(--red-dark); }
+  .acc-content {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .acc-content.collapsed { max-height: 0; }
+  .acc-content.expanded { max-height: 100em; }
+  .acc-links-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  @media (min-width: 1024px) {
+    .acc-links-list { flex-direction: row; }
+    .acc-links-list > li { flex: 0 0 33.333%; }
+  }
+
+  /* footer */
+  .footer-rb {
+    background: var(--footer-bg);
+    border-top: 1px solid var(--footer-border);
+    padding-top: 2rem;
+    width: 100%;
+  }
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: auto;
+    padding-top: 24px;
+    max-width: 1280px;
+  }
+  @media (min-width: 1024px) {
+    .footer-content { flex-direction: row; justify-content: space-between; }
+  }
+
+  /* skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  .fade-up { animation: riseIn 0.45s var(--ease-out) both; }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #ddd transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #ddd; border-radius: 8px; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
