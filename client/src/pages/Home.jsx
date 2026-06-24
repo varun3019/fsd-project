@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { HiSwitchHorizontal } from 'react-icons/hi'
 
 const popularRoutes = [
@@ -10,10 +10,23 @@ const popularRoutes = [
   'Mumbai→Goa', 'Mumbai→Pune', 'Mumbai→Shirdi', 'Mumbai→Mahabaleshwar',
 ]
 
+const popularTrainRoutes = [
+  'Delhi→Lucknow', 'Delhi→Kolkata', 'Delhi→Jaipur', 'Delhi→Chandigarh',
+  'Delhi→Varanasi', 'Mumbai→Pune', 'Mumbai→Ahmedabad', 'Mumbai→Goa',
+  'Bangalore→Chennai', 'Bangalore→Delhi', 'Chennai→Delhi', 'Chennai→Bangalore',
+  'Hyderabad→Bangalore', 'Hyderabad→Delhi',
+]
+
 const popularCities = [
   'Hyderabad', 'Bangalore', 'Chennai', 'Pune', 'Delhi',
   'Mumbai', 'Kolkata', 'Ernakulam', 'Ahmedabad', 'Jaipur',
   'Lucknow', 'Bhopal', 'Goa', 'Ayodhya', 'Varanasi', 'Indore',
+]
+
+const popularStations = [
+  'New Delhi', 'Mumbai Central', 'KSR Bangalore', 'Chennai Central',
+  'Howrah', 'Hyderabad Deccan', 'Pune Junction', 'Lucknow Charbagh',
+  'Ahmedabad Junction', 'Jaipur Junction', 'Chandigarh', 'Varanasi Junction',
 ]
 
 const popularOperators = [
@@ -53,6 +66,8 @@ const offers = [
 
 export default function Home() {
   const navigate = useNavigate()
+  const [sp] = useSearchParams()
+  const tab = sp.get('tab') || 'bus'
   const [from, setFrom] = useState('Bangalore')
   const [to, setTo] = useState('Chennai')
   const today = new Date()
@@ -65,14 +80,22 @@ export default function Home() {
   const handleSearch = (e) => {
     e.preventDefault()
     if (!from || !to) return
-    navigate(`/search?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&date=${selectedDate}`)
+    if (tab === 'train') {
+      navigate(`/trains/search?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&date=${selectedDate}`)
+    } else {
+      navigate(`/search?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&date=${selectedDate}`)
+    }
   }
 
   const handleRouteClick = (route) => {
     const [fromCity, toCity] = route.split('→')
     setFrom(fromCity)
     setTo(toCity)
-    navigate(`/search?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}&date=${selectedDate}`)
+    if (tab === 'train') {
+      navigate(`/trains/search?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}&date=${selectedDate}`)
+    } else {
+      navigate(`/search?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}&date=${selectedDate}`)
+    }
   }
 
   const handleCityClick = (city) => {
@@ -87,6 +110,8 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const isTrain = tab === 'train'
+
   return (
     <div>
       {/* HERO — banner image + gradient overlay */}
@@ -97,7 +122,9 @@ export default function Home() {
         {/* Banner image */}
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'url(https://s3.rdbuz.com/Images/responsiveweb/HomeBanner.webp) no-repeat center center / cover',
+          background: isTrain
+            ? 'url(https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200) no-repeat center center / cover'
+            : 'url(https://s3.rdbuz.com/Images/responsiveweb/HomeBanner.webp) no-repeat center center / cover',
           opacity: 0.15
         }} />
         {/* Gradient overlay */}
@@ -112,7 +139,7 @@ export default function Home() {
             opacity: 0, animation: 'riseIn 0.45s cubic-bezier(.16,1,.3,1) both',
             lineHeight: 1.4, textShadow: '0 1px 4px rgba(0,0,0,.15)'
           }}>
-            India's No. 1 Online Bus Ticket Booking Site
+            {isTrain ? "India's Leading Online Train Ticket Booking Platform" : "India's No. 1 Online Bus Ticket Booking Site"}
           </h1>
 
           {/* SEARCH CARD */}
@@ -125,7 +152,7 @@ export default function Home() {
             <div style={{ flex: '1 1 200px', padding: '0 12px', position: 'relative' }}>
               <label style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em', marginBottom: 4, display: 'block' }}>From</label>
               <input type="text" value={from} onChange={e => setFrom(e.target.value)}
-                placeholder="Search Boarding Point"
+                placeholder={isTrain ? "Search Station" : "Search Boarding Point"}
                 style={{ border: 'none', fontSize: 18, fontWeight: 700, color: '#1d1d1d', padding: '4px 0', outline: 'none', width: '100%', background: 'transparent', fontFamily: 'Inter, sans-serif' }}
               />
               <button type="button" aria-label="Swap source and destination"
@@ -149,7 +176,7 @@ export default function Home() {
             <div style={{ flex: '1 1 200px', padding: '0 12px' }}>
               <label style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em', marginBottom: 4, display: 'block' }}>To</label>
               <input type="text" value={to} onChange={e => setTo(e.target.value)}
-                placeholder="Search Dropping Point"
+                placeholder={isTrain ? "Search Station" : "Search Dropping Point"}
                 style={{ border: 'none', fontSize: 18, fontWeight: 700, color: '#1d1d1d', padding: '4px 0', outline: 'none', width: '100%', background: 'transparent', fontFamily: 'Inter, sans-serif' }}
               />
             </div>
@@ -184,7 +211,7 @@ export default function Home() {
 
             {/* Search button */}
             <button type="submit" className="rb-btn" style={{ height: 48, minWidth: 140, marginLeft: 12 }}>
-              Search buses
+              {isTrain ? 'Search trains' : 'Search buses'}
             </button>
           </form>
 
@@ -220,32 +247,48 @@ export default function Home() {
 
       {/* ACCORDION SECTIONS */}
       <div style={{ background: '#fff', padding: '16px 0' }}>
-        <AccordionSection title="Popular Bus Routes" items={popularRoutes} onItemClick={handleRouteClick} />
-        <AccordionSection title="Popular Cities" items={popularCities} defaultOpen={false} onItemClick={handleCityClick} />
-        <AccordionSection title="Popular Bus Operators" items={popularOperators} defaultOpen={false} onItemClick={handleOperatorClick} />
+        {isTrain ? (
+          <>
+            <AccordionSection title="Popular Train Routes" items={popularTrainRoutes} onItemClick={handleRouteClick} />
+            <AccordionSection title="Popular Railway Stations" items={popularStations} defaultOpen={false} onItemClick={handleCityClick} />
+          </>
+        ) : (
+          <>
+            <AccordionSection title="Popular Bus Routes" items={popularRoutes} onItemClick={handleRouteClick} />
+            <AccordionSection title="Popular Cities" items={popularCities} defaultOpen={false} onItemClick={handleCityClick} />
+            <AccordionSection title="Popular Bus Operators" items={popularOperators} defaultOpen={false} onItemClick={handleOperatorClick} />
+          </>
+        )}
       </div>
 
       {/* SEO CONTENT */}
       <div className="content-wrap" style={{ paddingTop: 32, paddingBottom: 16 }}>
         <article>
-          <h2 className="section-title">redBus: India's Leading Online Bus Booking and Train Ticket Booking Platform</h2>
+          <h2 className="section-title">{isTrain ? 'redBus: India\'s Leading Online Train Ticket Booking Platform' : 'redBus: India\'s Leading Online Bus Booking and Train Ticket Booking Platform'}</h2>
           <div className="section-content" style={{ textAlign: 'justify', marginTop: 4 }}>
-            <p style={{ marginBottom: 12 }}>redBus is India's leading bus and train ticket booking platform for over 18 years and 56+ million satisfied users. It offers a seamless online ticket booking experience for millions of people.</p>
-            <p>With 5200+ bus operators and 730000+ routes on redBus, you can easily find buses to your destination. You can check the best price with exclusive discounts and offers when booking train or bus tickets.</p>
+            {isTrain ? (
+              <>
+                <p style={{ marginBottom: 12 }}>redBus is India's leading train ticket booking platform for over 18 years and 56+ million satisfied users. Book IRCTC train tickets online with ease. Check train schedules, availability, fares, and PNR status.</p>
+                <p>With thousands of trains across India including Shatabdi, Rajdhani, Duronto, Vande Bharat, and more, you can easily find trains to your destination at the best prices.</p>
+              </>
+            ) : (
+              <>
+                <p style={{ marginBottom: 12 }}>redBus is India's leading bus and train ticket booking platform for over 18 years and 56+ million satisfied users. It offers a seamless online ticket booking experience for millions of people.</p>
+                <p>With 5200+ bus operators and 730000+ routes on redBus, you can easily find buses to your destination. You can check the best price with exclusive discounts and offers when booking train or bus tickets.</p>
+              </>
+            )}
           </div>
 
-          <h2 className="section-title" style={{ marginTop: 24 }}>Why Choose redBus for Bus Booking?</h2>
+          <h2 className="section-title" style={{ marginTop: 24 }}>{isTrain ? 'Why Choose redBus for Train Booking?' : 'Why Choose redBus for Bus Booking?'}</h2>
           <div className="section-content" style={{ textAlign: 'justify' }}>
-            <p>Below are some reasons to choose redBus for booking bus tickets.</p>
+            <p>Below are some reasons to choose redBus for booking{isTrain ? ' train' : ' bus'} tickets.</p>
             <ul style={{ paddingLeft: 20, marginTop: 8, listStyle: 'disc' }}>
-              <li style={{ marginBottom: 6 }}><strong>Free Cancellation</strong> — Cancel bus tickets without paying cancellation charges.</li>
-              <li style={{ marginBottom: 6 }}><strong>Flexi Ticket</strong> — Select a Flexi ticket to modify your travel date at least 8 hours before departure.</li>
+              <li style={{ marginBottom: 6 }}><strong>Free Cancellation</strong> — Cancel{isTrain ? ' train' : ' bus'} tickets without paying cancellation charges.</li>
+              {!isTrain && <li style={{ marginBottom: 6 }}><strong>Flexi Ticket</strong> — Select a Flexi ticket to modify your travel date at least 8 hours before departure.</li>}
               <li style={{ marginBottom: 6 }}><strong>Earn Rewards</strong> — Refer your friend and get INR 100 in your redBus wallet after they complete their first trip.</li>
-              <li style={{ marginBottom: 6 }}><strong>Booking for Women</strong> — Access exclusive deals for women travellers, view the number of women on your bus, enjoy priority helplines, and find buses preferred by women.</li>
-              <li style={{ marginBottom: 6 }}><strong>Primo Services</strong> — Select top-rated bus operators that offer timely and customer-friendly Primo services.</li>
               <li style={{ marginBottom: 6 }}><strong>24/7 Customer Support</strong> — Receive 24/7 customer service for any assistance related to bookings.</li>
               <li style={{ marginBottom: 6 }}><strong>Instant Refund</strong> — Get an instant refund for cancellation or booking-related issues.</li>
-              <li style={{ marginBottom: 6 }}><strong>Live Bus Tracking</strong> — Track your bus in real-time and plan your journey more efficiently.</li>
+              {!isTrain && <li style={{ marginBottom: 6 }}><strong>Live Bus Tracking</strong> — Track your bus in real-time and plan your journey more efficiently.</li>}
             </ul>
           </div>
         </article>

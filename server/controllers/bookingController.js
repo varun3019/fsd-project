@@ -1,5 +1,6 @@
 import Booking from "../models/Booking.js";
 import Bus from "../models/Bus.js";
+import Train from "../models/Train.js";
 import { AppError } from "../middleware/errorHandler.js";
 import Razorpay from "razorpay";
 
@@ -17,12 +18,22 @@ function getRazorpay() {
 
 export const createOrder = async (req, res, next) => {
   try {
-    const { busId, seats: seatNumbers, passengers, boardingPoint, dropPoint, contact } = req.body;
+    const { busId, trainId, seats: seatNumbers, passengers, boardingPoint, dropPoint, contact } = req.body;
 
-    const bus = await Bus.findById(busId);
-    if (!bus) throw new AppError("Bus not found", 404);
+    let vehicle;
+    let vehicleType = "bus";
 
-    const selectedSeats = bus.seats.filter((s) => seatNumbers.includes(s.number));
+    if (trainId) {
+      vehicle = await Train.findById(trainId);
+      if (!vehicle) throw new AppError("Train not found", 404);
+      vehicleType = "train";
+    } else {
+      vehicle = await Bus.findById(busId);
+      if (!vehicle) throw new AppError("Bus not found", 404);
+    }
+
+    const sourceSeats = vehicle.berths || vehicle.seats;
+    const selectedSeats = sourceSeats.filter((s) => seatNumbers.includes(s.number));
     const unavailable = selectedSeats.filter((s) => s.status !== "available");
     if (unavailable.length > 0) {
       throw new AppError(`Seats ${unavailable.map((s) => s.number).join(", ")} are not available`, 400);
@@ -30,16 +41,20 @@ export const createOrder = async (req, res, next) => {
 
     const totalAmount = selectedSeats.reduce((sum, s) => sum + s.price, 0);
 
-    const booking = await Booking.create({
+    const bookingData = {
       user: req.user._id,
-      bus: busId,
+      vehicleType,
       passengers,
       seats: selectedSeats.map((s) => ({ seatNumber: s.number, price: s.price })),
       totalAmount,
       boardingPoint,
       dropPoint,
       contact,
-    });
+    };
+    if (trainId) bookingData.train = trainId;
+    else bookingData.bus = busId;
+
+    const booking = await Booking.create(bookingData);
 
     let razorpayOrder = null;
     try {
@@ -81,13 +96,15 @@ export const verifyPayment = async (req, res, next) => {
     booking.status = "confirmed";
     await booking.save();
 
-    const bus = await Bus.findById(booking.bus);
-    if (bus) {
+    const Model = booking.vehicleType === "train" ? Train : Bus;
+    const vehicle = await Model.findById(booking.bus || booking.train);
+    if (vehicle) {
+      const seatsArr = vehicle.berths || vehicle.seats;
       for (const seat of booking.seats) {
-        const busSeat = bus.seats.find((s) => s.number === seat.seatNumber);
-        if (busSeat) busSeat.status = "booked";
+        const vs = seatsArr.find((s) => s.number === seat.seatNumber);
+        if (vs) vs.status = "booked";
       }
-      await bus.save();
+      await vehicle.save();
     }
 
     res.json({ success: true, booking });
@@ -100,6 +117,7 @@ export const getMyBookings = async (req, res, next) => {
   try {
     const bookings = await Booking.find({ user: req.user._id })
       .populate("bus", "name operator departure arrival busType")
+      .populate("train", "name trainNumber departure arrival classes")
       .sort({ createdAt: -1 });
 
     res.json({ success: true, bookings });
@@ -112,7 +130,9 @@ export const getBookingById = async (req, res, next) => {
   try {
     const booking = await Booking.findOne({
       bookingId: req.params.bookingId,
-    }).populate("bus", "name operator departure arrival busType");
+    })
+      .populate("bus", "name operator departure arrival busType")
+      .populate("train", "name trainNumber departure arrival classes");
 
     if (!booking) throw new AppError("Booking not found", 404);
 
@@ -141,13 +161,15 @@ export const cancelBooking = async (req, res, next) => {
     booking.payment.status = "refunded";
     await booking.save();
 
-    const bus = await Bus.findById(booking.bus);
-    if (bus) {
+    const Model = booking.vehicleType === "train" ? Train : Bus;
+    const vehicle = await Model.findById(booking.bus || booking.train);
+    if (vehicle) {
+      const seatsArr = vehicle.berths || vehicle.seats;
       for (const seat of booking.seats) {
-        const busSeat = bus.seats.find((s) => s.number === seat.seatNumber);
-        if (busSeat) busSeat.status = "available";
+        const vs = seatsArr.find((s) => s.number === seat.seatNumber);
+        if (vs) vs.status = "available";
       }
-      await bus.save();
+      await vehicle.save();
     }
 
     res.json({ success: true, booking });

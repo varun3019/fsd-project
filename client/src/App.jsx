@@ -4,7 +4,9 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import SearchResults from './pages/SearchResults'
+import TrainSearchResults from './pages/TrainSearchResults'
 import SeatSelection from './pages/SeatSelection'
+import TrainSeatSelection from './pages/TrainSeatSelection'
 import Checkout from './pages/Checkout'
 import BookingConfirmation from './pages/BookingConfirmation'
 import MyBookings from './pages/MyBookings'
@@ -32,7 +34,9 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<SearchResults />} />
+            <Route path="/trains/search" element={<TrainSearchResults />} />
             <Route path="/bus/:id/seats" element={<SeatSelection />} />
+            <Route path="/train/:id/berths" element={<TrainSeatSelection />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/booking/:bookingId" element={<BookingConfirmation />} />
             <Route path="/my-bookings" element={<MyBookings />} />

@@ -3,14 +3,18 @@ import api from '../utils/api';
 
 const useBookingStore = create((set) => ({
   searchResults: [],
+  trainSearchResults: [],
   selectedBus: null,
+  selectedTrain: null,
   selectedSeats: [],
   passengers: [],
   booking: null,
   loading: false,
 
   setSearchResults: (results) => set({ searchResults: results }),
-  setSelectedBus: (bus) => set({ selectedBus: bus, selectedSeats: [], passengers: [] }),
+  setTrainSearchResults: (results) => set({ trainSearchResults: results }),
+  setSelectedBus: (bus) => set({ selectedBus: bus, selectedTrain: null, selectedSeats: [], passengers: [] }),
+  setSelectedTrain: (train) => set({ selectedTrain: train, selectedBus: null, selectedSeats: [], passengers: [] }),
   setSelectedSeats: (seats) => set({ selectedSeats: seats }),
   setPassengers: (passengers) => set({ passengers }),
 
@@ -27,9 +31,27 @@ const useBookingStore = create((set) => ({
     }
   },
 
+  searchTrains: async (from, to, date, filters = {}) => {
+    set({ loading: true });
+    try {
+      const params = { from, to, date, ...filters };
+      const { data } = await api.get('/trains/search', { params });
+      set({ trainSearchResults: data.trains, loading: false });
+      return data;
+    } catch (err) {
+      set({ loading: false });
+      throw err;
+    }
+  },
+
   fetchCities: async () => {
     const { data } = await api.get('/buses/cities');
     return data.cities;
+  },
+
+  fetchStations: async () => {
+    const { data } = await api.get('/trains/stations');
+    return data.stations;
   },
 
   createBooking: async (bookingData) => {
@@ -51,7 +73,9 @@ const useBookingStore = create((set) => ({
 
   reset: () => set({
     searchResults: [],
+    trainSearchResults: [],
     selectedBus: null,
+    selectedTrain: null,
     selectedSeats: [],
     passengers: [],
     booking: null,

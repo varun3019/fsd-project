@@ -47,7 +47,7 @@ export default function MyBookings() {
             <div style={{ fontSize: 48, marginBottom: 12 }}>🎫</div>
             <h3 style={{ fontSize: 18, color: '#1d1d1d', marginBottom: 4 }}>No bookings yet</h3>
             <p style={{ fontSize: 13, color: '#6f6f6f', marginBottom: 20 }}>Start your journey with redBus</p>
-            <Link to="/" style={{ padding: '10px 24px', borderRadius: 4, border: 'none', fontSize: 13, fontWeight: 700, color: '#fcfcfc', background: '#d63941', textDecoration: 'none', display: 'inline-block', fontFamily: 'Inter, sans-serif' }}>Book a Bus →</Link>
+            <Link to="/" style={{ padding: '10px 24px', borderRadius: 4, border: 'none', fontSize: 13, fontWeight: 700, color: '#fcfcfc', background: '#d63941', textDecoration: 'none', display: 'inline-block', fontFamily: 'Inter, sans-serif' }}>Book Now →</Link>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -67,6 +67,16 @@ export default function MyBookings() {
                       <div style={{ textAlign: 'center' }}><div style={{ fontWeight: 600, color: '#1d1d1d' }}>{b.bus.departure?.time}</div><div style={{ fontSize: 11, color: '#6f6f6f' }}>{b.bus.departure?.city}</div></div>
                       <span style={{ color: '#ccc' }}>→</span>
                       <div style={{ textAlign: 'center' }}><div style={{ fontWeight: 600, color: '#1d1d1d' }}>{b.bus.arrival?.time}</div><div style={{ fontSize: 11, color: '#6f6f6f' }}>{b.bus.arrival?.city}</div></div>
+                    </div>
+                  </div>
+                )}
+                {b.train && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                    <div><h3 style={{ fontWeight: 600, color: '#1d1d1d', fontSize: 14 }}>{b.train.name}</h3><p style={{ fontSize: 12, color: '#6f6f6f' }}>{b.train.trainNumber}</p></div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13 }}>
+                      <div style={{ textAlign: 'center' }}><div style={{ fontWeight: 600, color: '#1d1d1d' }}>{b.train.departure?.time}</div><div style={{ fontSize: 11, color: '#6f6f6f' }}>{b.train.departure?.city}</div></div>
+                      <span style={{ color: '#ccc' }}>→</span>
+                      <div style={{ textAlign: 'center' }}><div style={{ fontWeight: 600, color: '#1d1d1d' }}>{b.train.arrival?.time}</div><div style={{ fontSize: 11, color: '#6f6f6f' }}>{b.train.arrival?.city}</div></div>
                     </div>
                   </div>
                 )}

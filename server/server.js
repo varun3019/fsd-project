@@ -5,10 +5,12 @@ import { connectDB } from "./config/db.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import authRoutes from "./routes/auth.js";
 import busRoutes from "./routes/buses.js";
+import trainRoutes from "./routes/trains.js";
 import bookingRoutes from "./routes/bookings.js";
 import Bus from "./models/Bus.js";
+import Train from "./models/Train.js";
 import busApi from "./services/busApiService.js";
-import { seedBuses } from "./seed.js";
+import { seedBuses, seedTrains } from "./seed.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -18,6 +20,7 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/buses", busRoutes);
+app.use("/api/trains", trainRoutes);
 app.use("/api/bookings", bookingRoutes);
 
 app.get("/api/health", (req, res) => {
@@ -31,10 +34,16 @@ async function start() {
 
   busApi.init(process.env.PARSE_API_KEY);
 
-  const count = await Bus.countDocuments();
-  if (count === 0) {
+  const busCount = await Bus.countDocuments();
+  if (busCount === 0) {
     console.log("Seeding database with sample buses...");
     await seedBuses();
+  }
+
+  const trainCount = await Train.countDocuments();
+  if (trainCount === 0) {
+    console.log("Seeding database with sample trains...");
+    await seedTrains();
   }
 
   app.listen(PORT, () => {

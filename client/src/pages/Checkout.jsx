@@ -6,11 +6,14 @@ import useAuthStore from '../store/authStore'
 
 export default function Checkout() {
   const navigate = useNavigate()
-  const { selectedBus, selectedSeats, passengers, setPassengers, createBooking, verifyPayment, loading } = useBookingStore()
+  const { selectedBus, selectedTrain, selectedSeats, passengers, setPassengers, createBooking, verifyPayment, loading } = useBookingStore()
   const { user } = useAuthStore()
   const [contact, setContact] = useState({ phone: user?.phone || '', email: user?.email || '' })
 
-  if (!selectedBus || selectedSeats.length === 0) { navigate('/'); return null }
+  if ((!selectedBus && !selectedTrain) || selectedSeats.length === 0) { navigate('/'); return null }
+
+  const vehicle = selectedBus || selectedTrain
+  const isTrain = !!selectedTrain
 
   const updatePassenger = (i, field, val) => { const u = [...passengers]; u[i] = { ...u[i], [field]: val }; setPassengers(u) }
   const totalAmt = selectedSeats.reduce((s, x) => s + x.price, 0)
@@ -20,12 +23,17 @@ export default function Checkout() {
     if (passengers.some(p => !p.name || !p.age)) { toast.error('Fill all passenger details'); return }
     if (!contact.phone || !contact.email) { toast.error('Provide contact details'); return }
     try {
-      const data = await createBooking({
-        busId: selectedBus._id, seats: selectedSeats.map(s => s.number),
+      const bookingPayload = {
+        seats: selectedSeats.map(s => s.number),
         passengers: passengers.map(p => ({ ...p, age: Number(p.age) })),
-        boardingPoint: selectedBus.departure?.address || selectedBus.departure?.city,
-        dropPoint: selectedBus.arrival?.address || selectedBus.arrival?.city, contact,
-      })
+        boardingPoint: vehicle.departure?.station || vehicle.departure?.address || vehicle.departure?.city,
+        dropPoint: vehicle.arrival?.station || vehicle.arrival?.address || vehicle.arrival?.city,
+        contact,
+      }
+      if (isTrain) bookingPayload.trainId = selectedTrain._id
+      else bookingPayload.busId = selectedBus._id
+
+      const data = await createBooking(bookingPayload)
       if (data.razorpayOrder?.id) {
         const opts = {
           key: import.meta.env.VITE_RAZORPAY_KEY || '', amount: data.razorpayOrder.amount,
@@ -91,7 +99,7 @@ export default function Checkout() {
             <h3 style={{ fontSize: 14, fontWeight: 700, color: '#1d1d1d', marginBottom: 12 }}>Fare Summary</h3>
             {selectedSeats.map(s => (
               <div key={s.number} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, padding: '4px 0', color: '#555' }}>
-                <span>Seat {s.number}</span><span>₹{s.price}</span>
+                <span>{isTrain ? 'Berth' : 'Seat'} {s.number}</span><span>₹{s.price}</span>
               </div>
             ))}
             <div style={{ borderTop: '1px solid #e5e5e5', marginTop: 8, paddingTop: 8, display: 'flex', justifyContent: 'space-between' }}>

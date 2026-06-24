@@ -1,7 +1,9 @@
 import Bus from "./models/Bus.js";
+import Train from "./models/Train.js";
 
 const d0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const d1 = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); return d; };
+const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); return d; };
 
 const sched = (t1, t2) => ({ departure: { date: d0(), time: t1 }, arrival: { date: t1 > t2 ? d1() : d0(), time: t2 } });
 const rte = (dc, ac, da, aa) => ({ depCity: dc, arrCity: ac, depAddr: da, arrAddr: aa });
@@ -122,10 +124,265 @@ export async function seedBuses() {
   console.log(`Seeded ${BUSES.length} buses across 12 routes`);
 }
 
+// ── TRAIN DATA ──
+const TRAINS = [
+  {
+    name: "Shatabdi Express", trainNumber: "12027", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Lucknow", depAddr: "New Delhi Railway Station", arrAddr: "Lucknow Charbagh",
+    depTime: "06:00", arrTime: "12:10", duration: "6h 10m", distance: "550 km",
+    classes: [
+      { code: "EC", name: "Executive Chair Car", fare: 2230, totalBerths: 56 },
+      { code: "CC", name: "Chair Car", fare: 1040, totalBerths: 78 },
+    ],
+    rating: 4.5, totalReviews: 12800, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 4 hours before departure. 75% refund after."
+  },
+  {
+    name: "Rajdhani Express", trainNumber: "12301", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Kolkata", depAddr: "New Delhi Railway Station", arrAddr: "Howrah Junction",
+    depTime: "16:55", arrTime: "08:55", duration: "16h 00m", distance: "1440 km",
+    classes: [
+      { code: "1A", name: "First AC", fare: 5320, totalBerths: 18 },
+      { code: "2A", name: "Second AC", fare: 3050, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 2130, totalBerths: 64 },
+    ],
+    rating: 4.7, totalReviews: 24500, daysOfWeek: [1,3,5],
+    cancellationPolicy: "Free cancellation up to 24 hours before departure. IRCTC rules apply."
+  },
+  {
+    name: "Duronto Express", trainNumber: "12259", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Kolkata", depAddr: "New Delhi Railway Station", arrAddr: "Sealdah",
+    depTime: "11:55", arrTime: "05:15", duration: "17h 20m", distance: "1453 km",
+    classes: [
+      { code: "1A", name: "First AC", fare: 4980, totalBerths: 18 },
+      { code: "2A", name: "Second AC", fare: 2880, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 2070, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 780, totalBerths: 72 },
+    ],
+    rating: 4.4, totalReviews: 8900, daysOfWeek: [2,4,6],
+    cancellationPolicy: "Non-refundable after 24 hours before departure."
+  },
+  {
+    name: "Garib Rath Express", trainNumber: "12215", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Jaipur", depAddr: "Delhi Sarai Rohilla", arrAddr: "Jaipur Junction",
+    depTime: "14:25", arrTime: "20:25", duration: "6h 00m", distance: "303 km",
+    classes: [
+      { code: "3A", name: "Third AC", fare: 585, totalBerths: 64 },
+    ],
+    rating: 4.0, totalReviews: 5600, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 12 hours before departure."
+  },
+  {
+    name: "Shatabdi Express", trainNumber: "12002", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Chandigarh", depAddr: "New Delhi Railway Station", arrAddr: "Chandigarh Junction",
+    depTime: "07:20", arrTime: "10:50", duration: "3h 30m", distance: "260 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 660, totalBerths: 78 },
+    ],
+    rating: 4.6, totalReviews: 18200, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 2 hours before departure."
+  },
+  {
+    name: "Karnataka Express", trainNumber: "12627", operator: "Indian Railways",
+    depCity: "Bangalore", arrCity: "Delhi", depAddr: "KSR Bangalore City", arrAddr: "Hazrat Nizamuddin",
+    depTime: "19:20", arrTime: "06:40", duration: "35h 20m", distance: "2366 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 3840, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 2730, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 1035, totalBerths: 72 },
+    ],
+    rating: 4.2, totalReviews: 31200, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "IRCTC cancellation policy as per railway rules. 50% refund after chart preparation."
+  },
+  {
+    name: "Shatabdi Express", trainNumber: "12007", operator: "Indian Railways",
+    depCity: "Chennai", arrCity: "Bangalore", depAddr: "Chennai Central", arrAddr: "KSR Bangalore City",
+    depTime: "06:00", arrTime: "11:20", duration: "5h 20m", distance: "362 km",
+    classes: [
+      { code: "EC", name: "Executive Chair Car", fare: 1630, totalBerths: 56 },
+      { code: "CC", name: "Chair Car", fare: 780, totalBerths: 78 },
+    ],
+    rating: 4.5, totalReviews: 15600, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 4 hours before departure."
+  },
+  {
+    name: "Chennai Express", trainNumber: "12698", operator: "Indian Railways",
+    depCity: "Chennai", arrCity: "Delhi", depAddr: "Chennai Central", arrAddr: "Hazrat Nizamuddin",
+    depTime: "21:40", arrTime: "07:55", duration: "34h 15m", distance: "2180 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 3580, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 2520, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 960, totalBerths: 72 },
+    ],
+    rating: 4.1, totalReviews: 28700, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 24 hours before departure."
+  },
+  {
+    name: "Deccan Queen", trainNumber: "12123", operator: "Indian Railways",
+    depCity: "Mumbai", arrCity: "Pune", depAddr: "CSMT Mumbai", arrAddr: "Pune Junction",
+    depTime: "07:15", arrTime: "10:25", duration: "3h 10m", distance: "192 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 450, totalBerths: 78 },
+    ],
+    rating: 4.3, totalReviews: 19800, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 2 hours before departure."
+  },
+  {
+    name: "Shatabdi Express", trainNumber: "12051", operator: "Indian Railways",
+    depCity: "Mumbai", arrCity: "Ahmedabad", depAddr: "Mumbai Central", arrAddr: "Ahmedabad Junction",
+    depTime: "06:40", arrTime: "13:25", duration: "6h 45m", distance: "490 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 1120, totalBerths: 78 },
+      { code: "EC", name: "Executive Chair Car", fare: 2560, totalBerths: 56 },
+    ],
+    rating: 4.4, totalReviews: 12300, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 4 hours before departure."
+  },
+  {
+    name: "Hyderabad Express", trainNumber: "12723", operator: "Indian Railways",
+    depCity: "Hyderabad", arrCity: "Bangalore", depAddr: "Hyderabad Deccan", arrAddr: "KSR Bangalore City",
+    depTime: "19:10", arrTime: "07:50", duration: "12h 40m", distance: "765 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 1890, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1340, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 510, totalBerths: 72 },
+    ],
+    rating: 4.2, totalReviews: 9800, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "IRCTC rules apply. 75% refund before 24 hours."
+  },
+  {
+    name: "Vande Bharat Express", trainNumber: "22435", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Varanasi", depAddr: "New Delhi Railway Station", arrAddr: "Varanasi Junction",
+    depTime: "06:00", arrTime: "12:15", duration: "6h 15m", distance: "690 km",
+    classes: [
+      { code: "EC", name: "Executive Chair Car", fare: 2870, totalBerths: 56 },
+      { code: "CC", name: "Chair Car", fare: 1640, totalBerths: 78 },
+    ],
+    rating: 4.8, totalReviews: 21500, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 2 hours before departure."
+  },
+  {
+    name: "Mysore Express", trainNumber: "12609", operator: "Indian Railways",
+    depCity: "Bangalore", arrCity: "Mysore", depAddr: "KSR Bangalore City", arrAddr: "Mysore Junction",
+    depTime: "07:00", arrTime: "09:30", duration: "2h 30m", distance: "140 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 280, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 90, totalBerths: 108 },
+    ],
+    rating: 4.0, totalReviews: 9200, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 1 hour before departure."
+  },
+  {
+    name: "Konark Express", trainNumber: "11019", operator: "Indian Railways",
+    depCity: "Mumbai", arrCity: "Goa", depAddr: "CSMT Mumbai", arrAddr: "Madgaon Junction",
+    depTime: "11:00", arrTime: "01:30", duration: "14h 30m", distance: "740 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 1840, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1280, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 490, totalBerths: 72 },
+    ],
+    rating: 4.0, totalReviews: 7600, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "IRCTC cancellation policy as per railway rules."
+  },
+  {
+    name: "Tejas Express", trainNumber: "22119", operator: "Indian Railways",
+    depCity: "Mumbai", arrCity: "Goa", depAddr: "CSMT Mumbai", arrAddr: "Madgaon Junction",
+    depTime: "05:00", arrTime: "12:30", duration: "7h 30m", distance: "580 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 1490, totalBerths: 78 },
+      { code: "EC", name: "Executive Chair Car", fare: 3190, totalBerths: 56 },
+    ],
+    rating: 4.6, totalReviews: 11200, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Full refund before 24 hours. 50% refund before 12 hours."
+  },
+  {
+    name: "Pune Express", trainNumber: "11023", operator: "Indian Railways",
+    depCity: "Mumbai", arrCity: "Pune", depAddr: "Dadar", arrAddr: "Pune Junction",
+    depTime: "06:30", arrTime: "09:55", duration: "3h 25m", distance: "192 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 410, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 140, totalBerths: 108 },
+    ],
+    rating: 3.9, totalReviews: 14300, daysOfWeek: [1,2,3,4,5,6,7],
+    cancellationPolicy: "Free cancellation up to 1 hour before departure."
+  },
+];
+
+function generateTrainBerths(train) {
+  const berths = [];
+  const positions = ["lower", "middle", "upper", "lower", "upper"];
+  const classConfig = {
+    "1A": { coachPrefix: "HA", berthsPerCoach: 18, cols: 2 },
+    "2A": { coachPrefix: "A", berthsPerCoach: 54, cols: 4 },
+    "3A": { coachPrefix: "B", berthsPerCoach: 64, cols: 4 },
+    "SL": { coachPrefix: "S", berthsPerCoach: 72, cols: 4 },
+    "2S": { coachPrefix: "D", berthsPerCoach: 108, cols: 4 },
+    "CC": { coachPrefix: "C", berthsPerCoach: 78, cols: 4 },
+    "EC": { coachPrefix: "E", berthsPerCoach: 56, cols: 3 },
+  };
+
+  const totalBerths = train.classes.reduce((s, c) => s + c.totalBerths, 0);
+  const numBooked = Math.floor(totalBerths * (0.1 + Math.random() * 0.15));
+  const bookedSet = new Set();
+  const sorted = Array.from({ length: totalBerths }, (_, i) => i).sort(() => Math.random() - 0.5);
+  for (let k = 0; k < numBooked; k++) bookedSet.add(sorted[k]);
+  let idx = 0;
+
+  for (const cls of train.classes) {
+    const cfg = classConfig[cls.code] || { coachPrefix: "X", berthsPerCoach: 72, cols: 4 };
+    const numCoaches = Math.ceil(cls.totalBerths / cfg.berthsPerCoach);
+
+    for (let c = 0; c < numCoaches; c++) {
+      const coach = `${cfg.coachPrefix}${c + 1}`;
+      const berthsInCoach = Math.min(cfg.berthsPerCoach, cls.totalBerths - c * cfg.berthsPerCoach);
+
+      for (let b = 1; b <= berthsInCoach; b++) {
+        const pos = positions[(b - 1) % positions.length];
+        berths.push({
+          number: `${coach}-${b}`,
+          coach,
+          class: cls.code,
+          price: cls.fare + (pos === "upper" ? 30 : pos === "middle" ? 15 : pos === "side-upper" ? 20 : 0),
+          status: bookedSet.has(idx++) ? "booked" : "available",
+          position: pos,
+        });
+      }
+    }
+  }
+
+  return berths;
+}
+
+export async function seedTrains() {
+  for (const raw of TRAINS) {
+    const existing = await Train.findOne({ trainNumber: raw.trainNumber, "departure.city": raw.depCity, "arrival.city": raw.arrCity });
+    if (existing) continue;
+
+    const trainData = {
+      name: raw.name,
+      trainNumber: raw.trainNumber,
+      operator: raw.operator,
+      departure: { city: raw.depCity, time: raw.depTime, date: d0(), station: raw.depAddr },
+      arrival: { city: raw.arrCity, time: raw.arrTime, date: raw.depTime > raw.arrTime ? tomorrow() : d0(), station: raw.arrAddr },
+      duration: raw.duration,
+      distance: raw.distance,
+      classes: raw.classes,
+      rating: raw.rating,
+      totalReviews: raw.totalReviews,
+      daysOfWeek: raw.daysOfWeek,
+      cancellationPolicy: raw.cancellationPolicy,
+    };
+    trainData.berths = generateTrainBerths(trainData);
+    await Train.create(trainData);
+  }
+  console.log(`Seeded ${TRAINS.length} trains across popular routes`);
+}
+
 async function run() {
   const { connectDB } = await import("./config/db.js");
   await connectDB();
   await seedBuses();
+  await seedTrains();
   process.exit(0);
 }
 

@@ -10,7 +10,9 @@ const passengerSchema = new mongoose.Schema({
 const bookingSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    bus: { type: mongoose.Schema.Types.ObjectId, ref: "Bus", required: true },
+    vehicleType: { type: String, enum: ["bus", "train"], default: "bus" },
+    bus: { type: mongoose.Schema.Types.ObjectId, ref: "Bus" },
+    train: { type: mongoose.Schema.Types.ObjectId, ref: "Train" },
     bookingId: { type: String, unique: true },
     passengers: [passengerSchema],
     seats: [{ seatNumber: String, price: Number }],

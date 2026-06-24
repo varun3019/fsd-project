@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import useAuthStore from '../store/authStore'
 
 const BusSvg = () => (
@@ -21,9 +21,17 @@ const TrainSvg = () => (
 export default function Navbar() {
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
+  const location = useLocation()
   const [profileOpen, setProfileOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('bus')
   const ref = useRef(null)
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    const tab = params.get('tab')
+    if (tab === 'train') setActiveTab('train')
+    else setActiveTab('bus')
+  }, [location])
 
   useEffect(() => {
     const fn = (e) => { if (ref.current && !ref.current.contains(e.target)) setProfileOpen(false) }
@@ -50,7 +58,7 @@ export default function Navbar() {
 
             {/* Tabs */}
             <div style={{ display: 'flex', gap: 0, position: 'relative', height: 40, alignItems: 'center' }}>
-              <button onClick={() => { setActiveTab('bus'); navigate('/') }}
+              <button onClick={() => { setActiveTab('bus'); navigate('/?tab=bus') }}
                 style={{
                   padding: '8px 20px',
                   fontSize: 15,
@@ -76,7 +84,7 @@ export default function Navbar() {
                   }} />
                 )}
               </button>
-              <button onClick={() => setActiveTab('train')}
+              <button onClick={() => { setActiveTab('train'); navigate('/?tab=train') }}
                 style={{
                   padding: '8px 20px',
                   fontSize: 15,

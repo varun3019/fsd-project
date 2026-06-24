@@ -56,17 +56,30 @@ export default function BookingConfirmation() {
                 <div><p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Departure</p><p style={{ fontWeight: 600, color: '#1d1d1d' }}>{booking.bus.departure?.time}</p><p style={{ fontSize: 12, color: '#6f6f6f' }}>{booking.bus.departure?.city}</p></div>
                 <div><p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Arrival</p><p style={{ fontWeight: 600, color: '#1d1d1d' }}>{booking.bus.arrival?.time}</p><p style={{ fontSize: 12, color: '#6f6f6f' }}>{booking.bus.arrival?.city}</p></div>
               </div>
+            </>
+          )}
+          {booking.train && (
+            <>
               <div style={{ marginBottom: 12 }}>
-                <p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Passengers</p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
-                  {booking.passengers.map((p, i) => <span key={i} style={{ padding: '3px 10px', background: '#f7f7f7', borderRadius: 3, fontSize: 12, color: '#555' }}>{p.name} ({p.seatNumber})</span>)}
-                </div>
+                <p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Train</p>
+                <p style={{ fontWeight: 600, color: '#1d1d1d' }}>{booking.train.name}</p>
+                <p style={{ fontSize: 12, color: '#6f6f6f' }}>{booking.train.trainNumber} · {booking.train.operator}</p>
               </div>
-              <div style={{ borderTop: '1px solid #e5e5e5', paddingTop: 12, display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: 12, color: '#6f6f6f' }}>Total Paid</span><span style={{ fontSize: 20, fontWeight: 700, color: '#1d1d1d' }}>₹{booking.totalAmount}</span>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
+                <div><p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Departure</p><p style={{ fontWeight: 600, color: '#1d1d1d' }}>{booking.train.departure?.time}</p><p style={{ fontSize: 12, color: '#6f6f6f' }}>{booking.train.departure?.city}</p></div>
+                <div><p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Arrival</p><p style={{ fontWeight: 600, color: '#1d1d1d' }}>{booking.train.arrival?.time}</p><p style={{ fontSize: 12, color: '#6f6f6f' }}>{booking.train.arrival?.city}</p></div>
               </div>
             </>
           )}
+          <div style={{ marginBottom: 12 }}>
+            <p style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em' }}>Passengers</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+              {booking.passengers.map((p, i) => <span key={i} style={{ padding: '3px 10px', background: '#f7f7f7', borderRadius: 3, fontSize: 12, color: '#555' }}>{p.name} ({p.seatNumber})</span>)}
+            </div>
+          </div>
+          <div style={{ borderTop: '1px solid #e5e5e5', paddingTop: 12, display: 'flex', justifyContent: 'space-between' }}>
+            <span style={{ fontSize: 12, color: '#6f6f6f' }}>Total Paid</span><span style={{ fontSize: 20, fontWeight: 700, color: '#1d1d1d' }}>₹{booking.totalAmount}</span>
+          </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 20 }}>
           <Link to="/my-bookings" style={{ padding: '10px 24px', borderRadius: 4, border: '1px solid #e5e5e5', fontSize: 13, fontWeight: 600, color: '#1d1d1d', background: '#fff', textDecoration: 'none', fontFamily: 'Inter, sans-serif', transition: 'transform .18s cubic-bezier(.16,1,.3,1)' }}
