@@ -72,6 +72,62 @@ const BUSES = [
   { ...rte("Mumbai", "Goa", "Dadar", "Panjim KTC Stand"), ...sched("21:30", "05:30"), name: "Dolphin Travels", operator: "Dolphin Travels", busType: "AC Sleeper (2+1)", duration: "8h 00m", totalSeats: 40, fare: 1099, rating: 4.2, totalReviews: 7800, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "Live Tracking"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
   { ...rte("Mumbai", "Goa", "Borivali", "Panjim KTC Stand"), ...sched("20:00", "04:00"), name: "Neeta Travels", operator: "Neeta Travels", busType: "Volvo Multi-Axle AC Sleeper (1+2)", duration: "8h 00m", totalSeats: 30, fare: 1899, rating: 4.7, totalReviews: 14500, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking", "Personal AC Vent", "Deep Sleeper"], cancellationPolicy: "Free cancellation up to 4 hours before departure. Full refund." },
   { ...rte("Mumbai", "Goa", "Andheri", "Panjim KTC Stand"), ...sched("22:00", "06:00"), name: "Amarnath Travels", operator: "Amarnath Travels", busType: "Non-AC Sleeper (2+1)", duration: "8h 00m", totalSeats: 40, fare: 749, rating: 3.8, totalReviews: 4100, amenities: ["Reading Light", "Water Bottle", "Emergency Exit"], cancellationPolicy: "No cancellation after boarding. Free before 24 hours." },
+
+  // ── Delhi → Manali (12h) ──
+  { ...rte("Delhi", "Manali", "ISBT Kashmere Gate", "Manali Bus Stand"), ...sched("17:00", "05:00"), name: "Himachal Travels", operator: "Himachal Travels", busType: "Volvo Multi-Axle AC Sleeper (1+2)", duration: "12h 00m", totalSeats: 30, fare: 1899, rating: 4.6, totalReviews: 8700, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking", "Personal AC Vent", "Deep Sleeper"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Delhi", "Manali", "ISBT Anand Vihar", "Manali Bus Stand"), ...sched("18:00", "06:00"), name: "HRTC", operator: "HRTC", busType: "Non-AC Sleeper (2+1)", duration: "12h 00m", totalSeats: 40, fare: 899, rating: 3.9, totalReviews: 22300, amenities: ["Reading Light", "Water Bottle", "Emergency Exit"], cancellationPolicy: "Free cancellation up to 24 hours before departure." },
+
+  // ── Delhi → Rishikesh (7h) ──
+  { ...rte("Delhi", "Rishikesh", "ISBT Kashmere Gate", "Rishikesh Bus Stand"), ...sched("06:30", "13:30"), name: "Laxmi Holidays", operator: "Laxmi Holidays", busType: "AC Seater (2+1)", duration: "7h 00m", totalSeats: 50, fare: 599, rating: 4.2, totalReviews: 6400, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 8 hours before departure." },
+  { ...rte("Delhi", "Rishikesh", "ISBT Sarai Kale Khan", "Rishikesh Bus Stand"), ...sched("07:00", "14:00"), name: "Uttarakhand Roadways", operator: "Uttarakhand Roadways", busType: "Non-AC Seater (2+2)", duration: "7h 00m", totalSeats: 50, fare: 349, rating: 3.6, totalReviews: 18900, amenities: ["Water Bottle"], cancellationPolicy: "No cancellation after boarding. Free before 24 hours." },
+
+  // ── Delhi → Shimla (8h) ──
+  { ...rte("Delhi", "Shimla", "ISBT Kashmere Gate", "Shimla ISBT"), ...sched("06:00", "14:00"), name: "Himachal Travels", operator: "Himachal Travels", busType: "Volvo Multi-Axle AC Semi-Sleeper", duration: "8h 00m", totalSeats: 40, fare: 1099, rating: 4.5, totalReviews: 11200, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Delhi", "Shimla", "ISBT Anand Vihar", "Shimla ISBT"), ...sched("22:00", "06:00"), name: "HRTC", operator: "HRTC", busType: "Non-AC Sleeper (2+1)", duration: "8h 00m", totalSeats: 40, fare: 649, rating: 3.8, totalReviews: 25600, amenities: ["Reading Light", "Water Bottle", "Emergency Exit"], cancellationPolicy: "No cancellation after boarding. Free before 12 hours." },
+
+  // ── Delhi → Nainital (8h) ──
+  { ...rte("Delhi", "Nainital", "ISBT Anand Vihar", "Tallital Bus Stand"), ...sched("07:00", "15:00"), name: "Uttarakhand Roadways", operator: "Uttarakhand Roadways", busType: "AC Semi-Sleeper", duration: "8h 00m", totalSeats: 40, fare: 749, rating: 4.0, totalReviews: 7800, amenities: ["Charging Point", "Reading Light", "Water Bottle"], cancellationPolicy: "Free cancellation up to 12 hours before departure." },
+  { ...rte("Delhi", "Nainital", "ISBT Kashmere Gate", "Tallital Bus Stand"), ...sched("22:30", "06:30"), name: "Sharma Travels", operator: "Sharma Travels", busType: "Non-AC Sleeper (2+1)", duration: "8h 00m", totalSeats: 40, fare: 549, rating: 3.7, totalReviews: 4500, amenities: ["Reading Light", "Water Bottle"], cancellationPolicy: "No cancellation after departure. Free before 24 hours." },
+
+  // ── Bangalore → Tirupathi (4h) ──
+  { ...rte("Bangalore", "Tirupathi", "Majestic Bus Stand", "Tirupathi Bus Stand"), ...sched("06:00", "10:00"), name: "KPN Travels", operator: "KPN Travels", busType: "AC Seater (2+1)", duration: "4h 00m", totalSeats: 50, fare: 549, rating: 4.3, totalReviews: 8900, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Bangalore", "Tirupathi", "Madiwala", "Tirupathi Bus Stand"), ...sched("07:30", "11:30"), name: "Orange Tours", operator: "Orange Tours", busType: "AC Semi-Sleeper", duration: "4h 00m", totalSeats: 40, fare: 399, rating: 4.0, totalReviews: 5400, amenities: ["Charging Point", "Reading Light", "Water Bottle"], cancellationPolicy: "Free cancellation up to 12 hours before departure." },
+
+  // ── Hyderabad → Bangalore (9h) ──
+  { ...rte("Hyderabad", "Bangalore", "MGBS", "Majestic Bus Stand"), ...sched("20:00", "05:00"), name: "KPN Travels", operator: "KPN Travels", busType: "AC Sleeper (2+1)", duration: "9h 00m", totalSeats: 40, fare: 1199, rating: 4.4, totalReviews: 13400, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking"], cancellationPolicy: "Free cancellation up to 6 hours before departure. 75% refund after." },
+  { ...rte("Hyderabad", "Bangalore", "JBS", "Yeshwanthpur"), ...sched("21:00", "06:00"), name: "Orange Tours", operator: "Orange Tours", busType: "AC Seater (2+1)", duration: "9h 00m", totalSeats: 50, fare: 849, rating: 4.1, totalReviews: 9300, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 12 hours before departure." },
+
+  // ── Hyderabad → Goa (10h) ──
+  { ...rte("Hyderabad", "Goa", "MGBS", "Panjim KTC Stand"), ...sched("20:30", "06:30"), name: "Morning Star Express", operator: "Morning Star Express", busType: "AC Sleeper (2+1)", duration: "10h 00m", totalSeats: 40, fare: 1499, rating: 4.5, totalReviews: 6700, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Hyderabad", "Goa", "JBS", "Panjim KTC Stand"), ...sched("21:00", "07:00"), name: "VRL Travels", operator: "VRL Travels", busType: "Non-AC Sleeper (2+1)", duration: "10h 00m", totalSeats: 40, fare: 949, rating: 3.9, totalReviews: 5200, amenities: ["Reading Light", "Water Bottle", "Emergency Exit"], cancellationPolicy: "No cancellation after boarding. Free before 24 hours." },
+
+  // ── Hyderabad → Tirupathi (8h) ──
+  { ...rte("Hyderabad", "Tirupathi", "MGBS", "Tirupathi Bus Stand"), ...sched("22:00", "06:00"), name: "Jayaswal Travels", operator: "Jayaswal Travels", busType: "AC Sleeper (2+1)", duration: "8h 00m", totalSeats: 40, fare: 999, rating: 4.2, totalReviews: 4800, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking"], cancellationPolicy: "Free cancellation up to 8 hours before departure." },
+  { ...rte("Hyderabad", "Tirupathi", "JBS", "Tirupathi Bus Stand"), ...sched("06:00", "14:00"), name: "Orange Tours", operator: "Orange Tours", busType: "AC Seater (2+1)", duration: "8h 00m", totalSeats: 50, fare: 699, rating: 4.0, totalReviews: 3200, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle"], cancellationPolicy: "Free cancellation up to 12 hours before departure." },
+
+  // ── Pune → Goa (12h) ──
+  { ...rte("Pune", "Goa", "Swargate", "Panjim KTC Stand"), ...sched("19:00", "07:00"), name: "Neeta Travels", operator: "Neeta Travels", busType: "Volvo Multi-Axle AC Sleeper (1+2)", duration: "12h 00m", totalSeats: 30, fare: 2099, rating: 4.7, totalReviews: 12300, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking", "Personal AC Vent", "Deep Sleeper", "Washroom"], cancellationPolicy: "Free cancellation up to 4 hours before departure. Full refund." },
+  { ...rte("Pune", "Goa", "Shivajinagar", "Panjim KTC Stand"), ...sched("20:00", "08:00"), name: "Sugama Tours", operator: "Sugama Tours", busType: "AC Sleeper (2+1)", duration: "12h 00m", totalSeats: 40, fare: 1299, rating: 4.3, totalReviews: 5600, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Snacks"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+
+  // ── Pune → Mumbai (3h 30m) ──
+  { ...rte("Pune", "Mumbai", "Swargate", "Dadar Bus Stop"), ...sched("06:00", "09:30"), name: "Neeta Travels", operator: "Neeta Travels", busType: "AC Seater (2+1)", duration: "3h 30m", totalSeats: 50, fare: 499, rating: 4.4, totalReviews: 28700, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Pune", "Mumbai", "Shivajinagar", "Borivali"), ...sched("07:00", "10:30"), name: "MSRTC", operator: "MSRTC", busType: "Non-AC Seater (2+2)", duration: "3h 30m", totalSeats: 50, fare: 249, rating: 3.7, totalReviews: 42300, amenities: ["Water Bottle"], cancellationPolicy: "No cancellation after boarding. Free before 12 hours." },
+
+  // ── Pune → Nagpur (10h) ──
+  { ...rte("Pune", "Nagpur", "Swargate", "Nagpur Bus Stand"), ...sched("21:00", "07:00"), name: "VRL Travels", operator: "VRL Travels", busType: "AC Sleeper (2+1)", duration: "10h 00m", totalSeats: 40, fare: 1199, rating: 4.2, totalReviews: 7800, amenities: ["Charging Point", "Reading Light", "Blanket", "Water Bottle", "WiFi", "Live Tracking"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Pune", "Nagpur", "Shivajinagar", "Nagpur Bus Stand"), ...sched("22:00", "08:00"), name: "MSRTC", operator: "MSRTC", busType: "Non-AC Sleeper (2+1)", duration: "10h 00m", totalSeats: 40, fare: 749, rating: 3.8, totalReviews: 15600, amenities: ["Reading Light", "Water Bottle", "Emergency Exit"], cancellationPolicy: "No cancellation after boarding. Free before 24 hours." },
+
+  // ── Pune → Kolhapur (5h) ──
+  { ...rte("Pune", "Kolhapur", "Swargate", "Kolhapur Central"), ...sched("07:00", "12:00"), name: "Dolphin Travels", operator: "Dolphin Travels", busType: "AC Seater (2+1)", duration: "5h 00m", totalSeats: 50, fare: 549, rating: 4.1, totalReviews: 6700, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 8 hours before departure." },
+  { ...rte("Pune", "Kolhapur", "Shivajinagar", "Kolhapur Central"), ...sched("08:00", "13:00"), name: "MSRTC", operator: "MSRTC", busType: "Non-AC Seater (2+2)", duration: "5h 00m", totalSeats: 50, fare: 299, rating: 3.6, totalReviews: 18900, amenities: ["Water Bottle"], cancellationPolicy: "No cancellation after boarding. Free before 24 hours." },
+
+  // ── Mumbai → Shirdi (6h) ──
+  { ...rte("Mumbai", "Shirdi", "Dadar Bus Stop", "Shirdi Bus Stand"), ...sched("06:00", "12:00"), name: "Neeta Travels", operator: "Neeta Travels", busType: "AC Seater (2+1)", duration: "6h 00m", totalSeats: 50, fare: 649, rating: 4.3, totalReviews: 14500, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 6 hours before departure." },
+  { ...rte("Mumbai", "Shirdi", "Borivali", "Shirdi Bus Stand"), ...sched("07:00", "13:00"), name: "MSRTC", operator: "MSRTC", busType: "Non-AC Seater (2+2)", duration: "6h 00m", totalSeats: 50, fare: 349, rating: 3.7, totalReviews: 32400, amenities: ["Water Bottle"], cancellationPolicy: "No cancellation after boarding. Free before 12 hours." },
+
+  // ── Mumbai → Mahabaleshwar (5h) ──
+  { ...rte("Mumbai", "Mahabaleshwar", "Dadar Bus Stop", "Mahabaleshwar Bus Stand"), ...sched("07:00", "12:00"), name: "Dolphin Travels", operator: "Dolphin Travels", busType: "AC Seater (2+1)", duration: "5h 00m", totalSeats: 50, fare: 599, rating: 4.2, totalReviews: 5600, amenities: ["Charging Point", "Reading Light", "WiFi", "Water Bottle", "Reclining Seats"], cancellationPolicy: "Free cancellation up to 8 hours before departure." },
+  { ...rte("Mumbai", "Mahabaleshwar", "Borivali", "Mahabaleshwar Bus Stand"), ...sched("08:00", "13:00"), name: "MSRTC", operator: "MSRTC", busType: "Non-AC Seater (2+2)", duration: "5h 00m", totalSeats: 50, fare: 299, rating: 3.5, totalReviews: 12000, amenities: ["Water Bottle"], cancellationPolicy: "No cancellation after boarding. Free before 24 hours." },
 ];
 
 function generateSeats(bus) {
@@ -134,7 +190,7 @@ const TRAINS = [
       { code: "EC", name: "Executive Chair Car", fare: 2230, totalBerths: 56 },
       { code: "CC", name: "Chair Car", fare: 1040, totalBerths: 78 },
     ],
-    rating: 4.5, totalReviews: 12800, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.5, totalReviews: 12800, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 4 hours before departure. 75% refund after."
   },
   {
@@ -169,7 +225,7 @@ const TRAINS = [
     classes: [
       { code: "3A", name: "Third AC", fare: 585, totalBerths: 64 },
     ],
-    rating: 4.0, totalReviews: 5600, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.0, totalReviews: 5600, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 12 hours before departure."
   },
   {
@@ -179,7 +235,7 @@ const TRAINS = [
     classes: [
       { code: "CC", name: "Chair Car", fare: 660, totalBerths: 78 },
     ],
-    rating: 4.6, totalReviews: 18200, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.6, totalReviews: 18200, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 2 hours before departure."
   },
   {
@@ -191,7 +247,7 @@ const TRAINS = [
       { code: "3A", name: "Third AC", fare: 2730, totalBerths: 64 },
       { code: "SL", name: "Sleeper", fare: 1035, totalBerths: 72 },
     ],
-    rating: 4.2, totalReviews: 31200, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.2, totalReviews: 31200, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "IRCTC cancellation policy as per railway rules. 50% refund after chart preparation."
   },
   {
@@ -202,7 +258,7 @@ const TRAINS = [
       { code: "EC", name: "Executive Chair Car", fare: 1630, totalBerths: 56 },
       { code: "CC", name: "Chair Car", fare: 780, totalBerths: 78 },
     ],
-    rating: 4.5, totalReviews: 15600, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.5, totalReviews: 15600, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 4 hours before departure."
   },
   {
@@ -214,7 +270,7 @@ const TRAINS = [
       { code: "3A", name: "Third AC", fare: 2520, totalBerths: 64 },
       { code: "SL", name: "Sleeper", fare: 960, totalBerths: 72 },
     ],
-    rating: 4.1, totalReviews: 28700, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.1, totalReviews: 28700, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 24 hours before departure."
   },
   {
@@ -224,7 +280,7 @@ const TRAINS = [
     classes: [
       { code: "CC", name: "Chair Car", fare: 450, totalBerths: 78 },
     ],
-    rating: 4.3, totalReviews: 19800, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.3, totalReviews: 19800, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 2 hours before departure."
   },
   {
@@ -235,7 +291,7 @@ const TRAINS = [
       { code: "CC", name: "Chair Car", fare: 1120, totalBerths: 78 },
       { code: "EC", name: "Executive Chair Car", fare: 2560, totalBerths: 56 },
     ],
-    rating: 4.4, totalReviews: 12300, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.4, totalReviews: 12300, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 4 hours before departure."
   },
   {
@@ -247,7 +303,7 @@ const TRAINS = [
       { code: "3A", name: "Third AC", fare: 1340, totalBerths: 64 },
       { code: "SL", name: "Sleeper", fare: 510, totalBerths: 72 },
     ],
-    rating: 4.2, totalReviews: 9800, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.2, totalReviews: 9800, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "IRCTC rules apply. 75% refund before 24 hours."
   },
   {
@@ -258,7 +314,7 @@ const TRAINS = [
       { code: "EC", name: "Executive Chair Car", fare: 2870, totalBerths: 56 },
       { code: "CC", name: "Chair Car", fare: 1640, totalBerths: 78 },
     ],
-    rating: 4.8, totalReviews: 21500, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.8, totalReviews: 21500, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 2 hours before departure."
   },
   {
@@ -269,7 +325,7 @@ const TRAINS = [
       { code: "CC", name: "Chair Car", fare: 280, totalBerths: 78 },
       { code: "2S", name: "Second Sitting", fare: 90, totalBerths: 108 },
     ],
-    rating: 4.0, totalReviews: 9200, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.0, totalReviews: 9200, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 1 hour before departure."
   },
   {
@@ -281,7 +337,7 @@ const TRAINS = [
       { code: "3A", name: "Third AC", fare: 1280, totalBerths: 64 },
       { code: "SL", name: "Sleeper", fare: 490, totalBerths: 72 },
     ],
-    rating: 4.0, totalReviews: 7600, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.0, totalReviews: 7600, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "IRCTC cancellation policy as per railway rules."
   },
   {
@@ -292,7 +348,7 @@ const TRAINS = [
       { code: "CC", name: "Chair Car", fare: 1490, totalBerths: 78 },
       { code: "EC", name: "Executive Chair Car", fare: 3190, totalBerths: 56 },
     ],
-    rating: 4.6, totalReviews: 11200, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 4.6, totalReviews: 11200, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Full refund before 24 hours. 50% refund before 12 hours."
   },
   {
@@ -303,8 +359,183 @@ const TRAINS = [
       { code: "CC", name: "Chair Car", fare: 410, totalBerths: 78 },
       { code: "2S", name: "Second Sitting", fare: 140, totalBerths: 108 },
     ],
-    rating: 3.9, totalReviews: 14300, daysOfWeek: [1,2,3,4,5,6,7],
+    rating: 3.9, totalReviews: 14300, daysOfWeek: [0,1,2,3,4,5,6],
     cancellationPolicy: "Free cancellation up to 1 hour before departure."
+  },
+
+  // ── Delhi → Lucknow ──
+  {
+    name: "Lucknow Mail", trainNumber: "12231", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Lucknow", depAddr: "Old Delhi Railway Station", arrAddr: "Lucknow Junction",
+    depTime: "22:30", arrTime: "06:30", duration: "8h 00m", distance: "500 km",
+    classes: [
+      { code: "1A", name: "First AC", fare: 3210, totalBerths: 18 },
+      { code: "2A", name: "Second AC", fare: 1860, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1290, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 450, totalBerths: 72 },
+    ],
+    rating: 4.3, totalReviews: 15000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "IRCTC cancellation rules apply. 50% refund after chart preparation."
+  },
+
+  // ── Delhi → Jaipur ──
+  {
+    name: "Jaipur Superfast", trainNumber: "12979", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Jaipur", depAddr: "Hazrat Nizamuddin", arrAddr: "Jaipur Junction",
+    depTime: "06:00", arrTime: "11:00", duration: "5h 00m", distance: "305 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 540, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 180, totalBerths: 108 },
+    ],
+    rating: 4.2, totalReviews: 11000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 2 hours before departure."
+  },
+
+  // ── Delhi → Chandigarh ──
+  {
+    name: "Himalayan Queen", trainNumber: "14095", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Chandigarh", depAddr: "Old Delhi Railway Station", arrAddr: "Chandigarh Junction",
+    depTime: "06:00", arrTime: "11:00", duration: "5h 00m", distance: "266 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 420, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 130, totalBerths: 108 },
+    ],
+    rating: 4.1, totalReviews: 9000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 1 hour before departure."
+  },
+
+  // ── Delhi → Varanasi ──
+  {
+    name: "Kashi Express", trainNumber: "15023", operator: "Indian Railways",
+    depCity: "Delhi", arrCity: "Varanasi", depAddr: "Anand Vihar Terminal", arrAddr: "Varanasi Junction",
+    depTime: "14:00", arrTime: "03:00", duration: "13h 00m", distance: "760 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 2340, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1650, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 580, totalBerths: 72 },
+    ],
+    rating: 4.0, totalReviews: 18000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "IRCTC rules apply. 75% refund before 24 hours."
+  },
+
+  // ── Mumbai → Ahmedabad ──
+  {
+    name: "Gujarat Queen", trainNumber: "19015", operator: "Indian Railways",
+    depCity: "Mumbai", arrCity: "Ahmedabad", depAddr: "Mumbai Central", arrAddr: "Ahmedabad Junction",
+    depTime: "13:00", arrTime: "20:30", duration: "7h 30m", distance: "490 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 990, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 320, totalBerths: 108 },
+    ],
+    rating: 4.2, totalReviews: 8500, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 4 hours before departure."
+  },
+
+  // ── Bangalore → Chennai ──
+  {
+    name: "Brindavan Express", trainNumber: "12639", operator: "Indian Railways",
+    depCity: "Bangalore", arrCity: "Chennai", depAddr: "KSR Bangalore City", arrAddr: "Chennai Central",
+    depTime: "07:00", arrTime: "12:50", duration: "5h 50m", distance: "362 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 480, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 150, totalBerths: 108 },
+    ],
+    rating: 4.4, totalReviews: 17000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 2 hours before departure."
+  },
+  {
+    name: "Lalbagh Express", trainNumber: "12607", operator: "Indian Railways",
+    depCity: "Bangalore", arrCity: "Chennai", depAddr: "KSR Bangalore City", arrAddr: "Chennai Central",
+    depTime: "13:30", arrTime: "19:30", duration: "6h 00m", distance: "362 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 410, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 130, totalBerths: 108 },
+    ],
+    rating: 4.3, totalReviews: 12500, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 1 hour before departure."
+  },
+
+  // ── Bangalore → Delhi ──
+  {
+    name: "Bangalore Rajdhani", trainNumber: "22691", operator: "Indian Railways",
+    depCity: "Bangalore", arrCity: "Delhi", depAddr: "KSR Bangalore City", arrAddr: "Hazrat Nizamuddin",
+    depTime: "20:00", arrTime: "06:30", duration: "34h 30m", distance: "2366 km",
+    classes: [
+      { code: "1A", name: "First AC", fare: 6240, totalBerths: 18 },
+      { code: "2A", name: "Second AC", fare: 3580, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 2520, totalBerths: 64 },
+    ],
+    rating: 4.7, totalReviews: 21000, daysOfWeek: [1,3,5],
+    cancellationPolicy: "Free cancellation up to 24 hours before departure. IRCTC rules apply."
+  },
+
+  // ── Chennai → Delhi ──
+  {
+    name: "Grand Trunk Express", trainNumber: "12615", operator: "Indian Railways",
+    depCity: "Chennai", arrCity: "Delhi", depAddr: "Chennai Central", arrAddr: "New Delhi Railway Station",
+    depTime: "19:30", arrTime: "09:30", duration: "38h 00m", distance: "2180 km",
+    classes: [
+      { code: "1A", name: "First AC", fare: 5880, totalBerths: 18 },
+      { code: "2A", name: "Second AC", fare: 3420, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 2410, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 880, totalBerths: 72 },
+    ],
+    rating: 4.2, totalReviews: 32000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 24 hours before departure. 50% after."
+  },
+
+  // ── Chennai → Bangalore ──
+  {
+    name: "Chamundi Express", trainNumber: "16217", operator: "Indian Railways",
+    depCity: "Chennai", arrCity: "Bangalore", depAddr: "Chennai Central", arrAddr: "KSR Bangalore City",
+    depTime: "13:30", arrTime: "19:45", duration: "6h 15m", distance: "362 km",
+    classes: [
+      { code: "CC", name: "Chair Car", fare: 440, totalBerths: 78 },
+      { code: "2S", name: "Second Sitting", fare: 140, totalBerths: 108 },
+    ],
+    rating: 4.1, totalReviews: 10000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 1 hour before departure."
+  },
+
+  // ── Hyderabad → Bangalore ──
+  {
+    name: "Golconda Express", trainNumber: "17201", operator: "Indian Railways",
+    depCity: "Hyderabad", arrCity: "Bangalore", depAddr: "Hyderabad Deccan", arrAddr: "KSR Bangalore City",
+    depTime: "16:00", arrTime: "04:00", duration: "12h 00m", distance: "765 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 1760, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1220, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 460, totalBerths: 72 },
+    ],
+    rating: 4.0, totalReviews: 14000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "IRCTC rules apply. 75% refund before 24 hours."
+  },
+
+  // ── Hyderabad → Delhi ──
+  {
+    name: "Telangana Express", trainNumber: "12701", operator: "Indian Railways",
+    depCity: "Hyderabad", arrCity: "Delhi", depAddr: "Hyderabad Deccan", arrAddr: "Hazrat Nizamuddin",
+    depTime: "06:00", arrTime: "04:30", duration: "22h 30m", distance: "1374 km",
+    classes: [
+      { code: "1A", name: "First AC", fare: 4520, totalBerths: 18 },
+      { code: "2A", name: "Second AC", fare: 2680, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1890, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 690, totalBerths: 72 },
+    ],
+    rating: 4.4, totalReviews: 16000, daysOfWeek: [0,1,2,3,4,5,6],
+    cancellationPolicy: "Free cancellation up to 12 hours before departure."
+  },
+  {
+    name: "Dakshin Express", trainNumber: "12721", operator: "Indian Railways",
+    depCity: "Hyderabad", arrCity: "Delhi", depAddr: "Hyderabad Deccan", arrAddr: "New Delhi Railway Station",
+    depTime: "15:30", arrTime: "12:30", duration: "21h 00m", distance: "1374 km",
+    classes: [
+      { code: "2A", name: "Second AC", fare: 2440, totalBerths: 54 },
+      { code: "3A", name: "Third AC", fare: 1720, totalBerths: 64 },
+      { code: "SL", name: "Sleeper", fare: 620, totalBerths: 72 },
+    ],
+    rating: 4.1, totalReviews: 12500, daysOfWeek: [1,3,5,6],
+    cancellationPolicy: "Free cancellation up to 24 hours before departure. 50% refund after chart preparation."
   },
 ];
 

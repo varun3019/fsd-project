@@ -2,20 +2,8 @@ import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import useAuthStore from '../store/authStore'
 
-const BusSvg = () => (
-  <svg width="100" height="66" viewBox="0 0 100 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M22.082 65.2c4.408 0 7.41-2.142 7.41-5.6 0-2.57-1.758-4.356-5.012-5.18h.532c3.254-.852 5.208-2.638 5.208-5.208 0-3.458-3.002-5.6-7.41-5.6H4.002V65.2h18.08Zm-3.002-13.422c1.898 0 3.086.824 3.086 2.136 0 1.312-1.188 2.136-3.086 2.136h-7.27v-4.272h7.27Zm.42 9.992c2.066 0 3.338.88 3.338 2.22 0 1.34-1.272 2.22-3.339 2.22h-7.69v-4.44h7.69Z" fill="#D84E55"/>
-    <path d="M34.356 65.2V43.988h7.522c2.458 0 4.525.392 6.202 1.176 1.704.756 3.002 1.876 3.892 3.36.89 1.484 1.34 3.192 1.34 5.124 0 1.932-.45 3.626-1.34 5.08-.89 1.428-2.188 2.52-3.892 3.276-1.704.756-3.77 1.134-6.202 1.134h-4.2l2.03-2.058V65.2h-5.352Zm1.96-10.528h6.398c1.82 0 3.164-.448 4.032-1.344.868-.896 1.302-2.156 1.302-3.78 0-1.624-.434-2.884-1.302-3.78-.868-.924-2.212-1.386-4.032-1.386h-6.398v10.29Z" fill="#D84E55"/>
-    <path d="M50.733 65.2v-5.292l4.816-13.244.21-.798V43.99h7.77V65.2h-5.488v-4.032l.476-6.16-.476 6.202v-11.508h-.238l-.756 2.702-4.48 12.74-3.528 9.996h-5.25l-3.528-9.996-4.48-12.74-.756-2.702h-.238v11.508l-.476-6.202.476 6.16V65.2h-5.488V43.99h7.77l.21.798 4.816 13.244v5.292h-.168l-.378-2.45v2.45h5.04Z" fill="#D84E55"/>
-  </svg>
-)
-
-const TrainSvg = () => (
-  <svg width="100" height="66" viewBox="0 0 100 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12.5 55.5c0 2.5 2 4.5 4.5 4.5h66c2.5 0 4.5-2 4.5-4.5v-40c0-2.5-2-4.5-4.5-4.5h-66c-2.5 0-4.5 2-4.5 4.5v40Z" fill="#D84E55"/>
-    <path d="M25 45c0 3.3 2.7 6 6 6h38c3.3 0 6-2.7 6-6V25c0-3.3-2.7-6-6-6H31c-3.3 0-6 2.7-6 6v20Z" fill="#fff"/>
-    <path d="M38 34c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4Zm16 0c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4Z" fill="#D84E55"/>
-  </svg>
+const LogoSvg = ({ src }) => (
+  <img src={src} alt="logo" style={{ height: 40, width: 'auto' }} />
 )
 
 export default function Navbar() {
@@ -53,7 +41,7 @@ export default function Navbar() {
           {/* Logo + Tabs */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
             <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              {activeTab === 'bus' ? <BusSvg /> : <TrainSvg />}
+              {activeTab === 'bus' ? <LogoSvg src="/logobus.png" /> : <LogoSvg src="/logotrain.png" />}
             </Link>
 
             {/* Tabs */}
