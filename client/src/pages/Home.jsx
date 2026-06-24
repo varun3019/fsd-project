@@ -22,13 +22,7 @@ const popularOperators = [
   'Zingbus', 'Intrcity Smartbus', 'Dolphin Travels', 'Greenline Travels',
 ]
 
-const offers = [
-  { emoji: '🏷️', title: 'Flat 12% off on bus tickets', desc: 'Use code BUS12 · T&C apply' },
-  { emoji: '💰', title: 'Get ₹150 cashback', desc: 'On first booking via app' },
-  { emoji: '⭐', title: 'Rewards on every trip', desc: 'Earn redCoins, redeem instantly' },
-]
-
-function AccordionSection({ title, items, defaultOpen = true }) {
+function AccordionSection({ title, items, defaultOpen = true, onItemClick }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
     <div className="acc-item">
@@ -42,7 +36,7 @@ function AccordionSection({ title, items, defaultOpen = true }) {
         <ul className="acc-links-list">
           {items.map((item, i) => (
             <li key={i}>
-              <span className="link-btn">{item}</span>
+              <span className="link-btn" onClick={() => onItemClick?.(item)} style={{ cursor: 'pointer' }}>{item}</span>
             </li>
           ))}
         </ul>
@@ -50,6 +44,12 @@ function AccordionSection({ title, items, defaultOpen = true }) {
     </div>
   )
 }
+
+const offers = [
+  { emoji: '🏷️', title: 'Flat 12% off on bus tickets', desc: 'Use code BUS12 · T&C apply' },
+  { emoji: '💰', title: 'Get ₹150 cashback', desc: 'On first booking via app' },
+  { emoji: '⭐', title: 'Rewards on every trip', desc: 'Earn redCoins, redeem instantly' },
+]
 
 export default function Home() {
   const navigate = useNavigate()
@@ -66,6 +66,25 @@ export default function Home() {
     e.preventDefault()
     if (!from || !to) return
     navigate(`/search?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&date=${selectedDate}`)
+  }
+
+  const handleRouteClick = (route) => {
+    const [fromCity, toCity] = route.split('→')
+    setFrom(fromCity)
+    setTo(toCity)
+    navigate(`/search?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}&date=${selectedDate}`)
+  }
+
+  const handleCityClick = (city) => {
+    setFrom(city)
+    setTo('')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleOperatorClick = (operator) => {
+    setFrom(operator)
+    setTo('')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -201,9 +220,9 @@ export default function Home() {
 
       {/* ACCORDION SECTIONS */}
       <div style={{ background: '#fff', padding: '16px 0' }}>
-        <AccordionSection title="Popular Bus Routes" items={popularRoutes} />
-        <AccordionSection title="Popular Cities" items={popularCities} defaultOpen={false} />
-        <AccordionSection title="Popular Bus Operators" items={popularOperators} defaultOpen={false} />
+        <AccordionSection title="Popular Bus Routes" items={popularRoutes} onItemClick={handleRouteClick} />
+        <AccordionSection title="Popular Cities" items={popularCities} defaultOpen={false} onItemClick={handleCityClick} />
+        <AccordionSection title="Popular Bus Operators" items={popularOperators} defaultOpen={false} onItemClick={handleOperatorClick} />
       </div>
 
       {/* SEO CONTENT */}
