@@ -10,6 +10,12 @@ import BookingConfirmation from './pages/BookingConfirmation'
 import MyBookings from './pages/MyBookings'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import Offers from './pages/Offers'
+import Faq from './pages/Faq'
+import Terms from './pages/Terms'
+import Privacy from './pages/Privacy'
 import useAuthStore from './store/authStore'
 
 export default function App() {
@@ -32,6 +38,12 @@ export default function App() {
             <Route path="/my-bookings" element={<MyBookings />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/offers" element={<Offers />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/privacy" element={<Privacy />} />
           </Routes>
       </main>
       <Footer />

@@ -1,3 +1,15 @@
+import { Link } from 'react-router-dom'
+
+const linkMap = {
+  'About Us': '/about',
+  'Contact Us': '/contact',
+  'Offers': '/offers',
+  'FAQ': '/faq',
+  'T&C': '/terms',
+  'Privacy policy': '/privacy',
+  'User agreement': '/terms',
+}
+
 const columns = [
   {
     title: 'About redBus',
@@ -18,13 +30,29 @@ const columns = [
 ]
 
 const socials = [
-  { label: 'f', url: '#' },
-  { label: 'in', url: '#' },
-  { label: 'x', url: '#' },
-  { label: 'ig', url: '#' },
+  { label: 'f', url: 'https://facebook.com', aria: 'Facebook' },
+  { label: 'in', url: 'https://linkedin.com', aria: 'LinkedIn' },
+  { label: 'x', url: 'https://twitter.com', aria: 'X (Twitter)' },
+  { label: 'ig', url: 'https://instagram.com', aria: 'Instagram' },
 ]
 
 export default function Footer() {
+  const renderLink = (label) => {
+    const to = linkMap[label]
+    if (to) {
+      return (
+        <Link key={label} to={to} className="link-btn" style={{ height: 40, fontSize: 13, padding: '0 16px', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          {label}
+        </Link>
+      )
+    }
+    return (
+      <span key={label} className="link-btn" style={{ height: 40, fontSize: 13, padding: '0 16px', opacity: 0.6, cursor: 'default', display: 'flex', alignItems: 'center' }}>
+        {label}
+      </span>
+    )
+  }
+
   return (
     <footer className="footer-rb">
       <div className="footer-content">
@@ -34,14 +62,11 @@ export default function Footer() {
               fontWeight: 700, fontSize: '1rem', lineHeight: '1.5rem',
               letterSpacing: '-0.18px', padding: '8px 16px', margin: 0, color: '#1d1d1d'
             }}>{col.title}</h6>
-            {col.links.map((link, j) => (
-              <span key={j} className="link-btn" style={{ height: 40, fontSize: 13, padding: '0 16px' }}>{link}</span>
-            ))}
+            {col.links.map(link => renderLink(link))}
           </div>
         ))}
       </div>
 
-      {/* Social Profiles */}
       <div style={{
         display: 'flex', flexDirection: 'column',
         maxWidth: 1280, margin: '0 auto',
@@ -50,12 +75,12 @@ export default function Footer() {
       }}>
         <div style={{ display: 'flex', gap: 24, listStyle: 'none', padding: 0, margin: 0 }}>
           {socials.map((s, i) => (
-            <a key={i} href={s.url}
+            <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.aria}
               style={{
                 width: 32, height: 32, borderRadius: '50%',
                 background: 'rgba(0,0,0,.08)', color: '#6f6f6f',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 13, fontWeight: 600, cursor: 'pointer',
+                fontSize: 13, fontWeight: 600, cursor: 'pointer', textDecoration: 'none',
                 filter: 'grayscale(1)',
                 transition: 'transform .18s cubic-bezier(.16,1,.3,1), background .15s ease, filter .15s ease'
               }}
@@ -65,7 +90,6 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* About + Copyright */}
         <div style={{
           display: 'flex', flexDirection: 'column', gap: 8,
           color: 'rgba(29,29,29,0.64)', fontSize: 14, lineHeight: '20px'
