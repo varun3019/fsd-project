@@ -107,10 +107,10 @@ export default function Navbar() {
 
           {/* Right side */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <a href="#" style={{
+            <Link to="/my-bookings" style={{
               display: 'flex', alignItems: 'center', gap: 6,
               padding: '6px 12px', fontSize: 14, color: '#3e3e52',
-              fontWeight: 500, cursor: 'pointer',
+              fontWeight: 500, cursor: 'pointer', textDecoration: 'none',
               borderRadius: 4, transition: 'background 0.15s ease'
             }}
               onMouseEnter={e => e.target.style.background = '#f5f5f5'}
@@ -118,19 +118,16 @@ export default function Navbar() {
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3e3e52" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               Bookings
-            </a>
-            <a href="#" style={{
+            </Link>
+            <span style={{
               display: 'flex', alignItems: 'center', gap: 6,
               padding: '6px 12px', fontSize: 14, color: '#3e3e52',
-              fontWeight: 500, cursor: 'pointer',
-              borderRadius: 4, transition: 'background 0.15s ease'
-            }}
-              onMouseEnter={e => e.target.style.background = '#f5f5f5'}
-              onMouseLeave={e => e.target.style.background = 'transparent'}
-            >
+              fontWeight: 500, cursor: 'default',
+              borderRadius: 4,
+            }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3e3e52" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
               Help
-            </a>
+            </span>
 
             {user ? (
               <div ref={ref} style={{ position: 'relative' }}>

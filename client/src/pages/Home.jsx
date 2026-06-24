@@ -55,16 +55,17 @@ export default function Home() {
   const navigate = useNavigate()
   const [from, setFrom] = useState('Bangalore')
   const [to, setTo] = useState('Chennai')
+  const today = new Date()
+  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1)
+  const [selectedDate, setSelectedDate] = useState(today.toISOString().split('T')[0])
 
-  const getTodayLabel = () => {
-    const d = new Date()
-    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', weekday: 'short' })
-  }
+  const formatDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', weekday: 'short' })
+  const dateObj = new Date(selectedDate)
 
   const handleSearch = (e) => {
     e.preventDefault()
     if (!from || !to) return
-    navigate(`/search?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&date=${new Date().toISOString().split('T')[0]}`)
+    navigate(`/search?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&date=${selectedDate}`)
   }
 
   return (
@@ -137,19 +138,27 @@ export default function Home() {
             <div style={{ width: 1, height: 40, background: '#e0e0e0', alignSelf: 'center', flexShrink: 0 }} />
 
             {/* Date */}
-            <div style={{ flex: '1 1 180px', padding: '0 12px' }}>
+            <div style={{ flex: '1 1 180px', padding: '0 12px', position: 'relative' }}>
               <label style={{ fontSize: 11, color: '#6f6f6f', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.03em', marginBottom: 4, display: 'block' }}>Date of Journey</label>
-              <input type="text" value={getTodayLabel()} readOnly
+              <input type="text" value={formatDate(selectedDate)} readOnly
                 style={{ border: 'none', fontSize: 18, fontWeight: 700, color: '#1d1d1d', padding: '4px 0', outline: 'none', width: '100%', background: 'transparent', fontFamily: 'Inter, sans-serif', cursor: 'pointer' }}
+                onClick={() => document.getElementById('date-picker')?.showPicker?.() || document.getElementById('date-picker')?.click()}
+              />
+              <input id="date-picker" type="date" value={selectedDate}
+                onChange={e => setSelectedDate(e.target.value)}
+                style={{ position: 'absolute', width: 0, height: 0, opacity: 0, pointerEvents: 'none' }}
+                min={today.toISOString().split('T')[0]}
               />
               <div style={{ display: 'flex', gap: 8, marginTop: 2 }}>
                 <span style={{ fontSize: 11, color: '#d84e55', fontWeight: 600, cursor: 'pointer', transition: 'color .15s' }}
                   onMouseEnter={e => e.target.style.color = '#c43d44'}
                   onMouseLeave={e => e.target.style.color = '#d84e55'}
+                  onClick={() => setSelectedDate(today.toISOString().split('T')[0])}
                 >Today</span>
                 <span style={{ fontSize: 11, color: '#d84e55', fontWeight: 600, cursor: 'pointer', transition: 'color .15s' }}
                   onMouseEnter={e => e.target.style.color = '#c43d44'}
                   onMouseLeave={e => e.target.style.color = '#d84e55'}
+                  onClick={() => setSelectedDate(tomorrow.toISOString().split('T')[0])}
                 >Tomorrow</span>
               </div>
             </div>
